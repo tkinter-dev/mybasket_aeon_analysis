@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phân tích chuỗi siêu thị nhỏ My Basket (AEON) – Bài cho 卒業研究</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;line-height:1.6;margin:0;color:#111}
+  header{background:#f5f5f5;padding:32px 20px;border-bottom:1px solid #e5e5e5}
+  main{max-width:980px;margin:0 auto;padding:24px}
+  h1,h2,h3{line-height:1.25}
+  h1{font-size:2rem;margin:0 0 8px}
+  h2{margin-top:28px;border-left:4px solid #111;padding-left:10px}
+  h3{margin-top:18px}
+  .tag{display:inline-block;background:#111;color:#fff;padding:2px 8px;border-radius:999px;font-size:12px;margin-left:8px}
+  .muted{color:#666}
+  .flex{display:flex;gap:12px;flex-wrap:wrap}
+  .card{border:1px solid #e5e5e5;border-radius:12px;padding:16px}
+  a{color:#0a66c2;text-decoration:none} a:hover{text-decoration:underline}
+  ul{margin-top:6px}
+  .src{font-size:0.95em}
+  footer{border-top:1px solid #e5e5e5;padding:24px 20px;background:#fafafa}
+  .table{width:100%;border-collapse:collapse}
+  .table th,.table td{border:1px solid #e5e5e5;padding:8px 10px;text-align:left;vertical-align:top}
+  .callout{background:#fff2cc;border:1px solid #ffe08a;padding:12px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Phân tích &amp; đề xuất phát triển: My Basket / まいばすけっと (AEON) <span class="tag">卒業研究</span></h1>
+  <p class="muted">Mục tiêu: tóm tắt mô hình – ưu/nhược điểm – chiến lược 12–24 tháng – gợi ý thiết kế nghiên cứu.</p>
+</header>
+<main>
+
+<section id="overview">
+  <h2>1) Tổng quan nhanh</h2>
+  <ul>
+    <li><strong>Định vị:</strong> siêu thị thực phẩm đô thị quy mô nhỏ, gần khu dân cư/ga, triết lý “近い・安い・きれい・フレンドリィ”. <span class="src">Nguồn: <a href="https://www.mybasket.co.jp/" target="_blank" rel="noopener">Trang chủ My Basket</a></span></li>
+    <li><strong>Giờ mở tối đa:</strong> 7:00–24:00 (tùy mặt bằng). <span class="src">Nguồn: <a href="https://www.mybasket.co.jp/property/outline/" target="_blank" rel="noopener">Property Outline</a></span></li>
+    <li><strong>Diện tích &amp; quy cách:</strong> 1F, tối thiểu ~40 tsubo; loại hình phổ biến ~60–80 tsubo (~200–265 m²). <span class="src">Nguồn: <a href="https://www.mybasket.co.jp/property/outline/" target="_blank" rel="noopener">Property Outline</a></span></li>
+    <li><strong>Danh mục cốt lõi:</strong> tươi sống, bento/đồ chế biến sẵn, đông lạnh, khô, đồ uống; nhiều cửa hàng có rượu &amp; thuốc lá. <span class="src">Nguồn: <a href="https://www.mybasket.co.jp/property/outline/" target="_blank" rel="noopener">Property Outline</a></span></li>
+    <li><strong>Hokkaido:</strong> thương hiệu vận hành tại Sapporo, nhiều cửa hàng mở 7:00–23:00. <span class="src">Nguồn: <a href="https://www.aeon-hokkaido.jp/mybasket/index.html" target="_blank" rel="noopener">AEON Hokkaido – Danh sách cửa hàng</a></span></li>
+    <li><strong>PB TOPVALU:</strong> nhãn riêng của AEON, neo giá/biên gộp. <span class="src">Tham khảo: <a href="https://buymejapan.com/en-au/collections/topvalu" target="_blank" rel="noopener">Topvalu overview (tiếng Anh)</a></span></li>
+    <li><strong>Số hoá – giao nhanh:</strong> từ 6/2024 triển khai <em>Uber Eats Pick‑Pack‑Pay</em> (PPP) – shipper tự chọn hàng, đóng gói, thanh toán. <span class="src">Nguồn: <a href="https://www.asahi.com/ajw/articles/15322537" target="_blank" rel="noopener">Asahi Shimbun (06/27/2024)</a></span></li>
+    <li><strong>Loyalty:</strong> WAON POINT 5× vào ngày 20 &amp; 30 (首都圏のまいばすけっと; có thể có ngoại lệ/campaign). <span class="src">Nguồn: <a href="https://www.mybasket.co.jp/news/40843/" target="_blank" rel="noopener">Thông báo WAON POINT</a></span></li>
+  </ul>
+  <div class="callout"><strong>Case minh hoạ:</strong> Cửa hàng <em>仲町台駅南店 (Nakamachidai Station South)</em> tái khai trương 29/03/2024, đặt <strong>TOPVALU ~50%</strong> tổng cơ cấu hàng để “PB‑first”. <span class="src">Nguồn: <a href="https://www.mybasket.co.jp/news/35300/" target="_blank" rel="noopener">News Release 2024/03/28</a></span></div>
+</section>
+
+<section id="model">
+  <h2>2) Mô hình hoạt động (tóm lược)</h2>
+  <ul>
+    <li>Vị trí siêu gần (ga/đường về nhà) → nhu cầu “mua bù” trong ngày.</li>
+    <li>Danh mục đủ sâu cho bữa ăn (tươi sống + bento + đông lạnh) nhưng cửa hàng cỡ tiện lợi → tăng tần suất.</li>
+    <li>Giá siêu thị nhờ <strong>TOPVALU</strong> + quy mô mua hàng AEON → chênh so với CVS.</li>
+    <li>Backroom tối thiểu, tận dụng hậu cần AEON → tối đa diện tích bán &amp; giảm biên chế.</li>
+    <li>PPP cho on‑demand: shipper tự pick‑pack‑pay tại cửa hàng → xử lý đơn nhỏ nhanh, không đội nhân sự.</li>
+  </ul>
+</section>
+
+<section id="swot">
+  <h2>3) Ưu – Nhược điểm (SWOT rút gọn)</h2>
+  <div class="flex">
+    <div class="card" style="flex:1 1 320px">
+      <h3>Strengths</h3>
+      <ul>
+        <li>Định vị phù hợp đô thị bận rộn; giờ mở dài (thường 7:00–23:00). <span class="src"><a href="https://www.aeon-hokkaido.jp/mybasket/index.html" target="_blank" rel="noopener">AEON Hokkaido – giờ mở</a></span></li>
+        <li>Lợi thế chi phí &amp; giá bán nhờ <strong>TOPVALU</strong> (PB) và quy mô AEON. <span class="src"><a href="https://buymejapan.com/en-au/collections/topvalu" target="_blank" rel="noopener">Topvalu overview</a></span></li>
+        <li>Mạng lưới dày đặc (dominant) quanh thủ đô Nhật.</li>
+        <li>Vận hành tinh gọn; PPP cho kênh online. <span class="src"><a href="https://www.asahi.com/ajw/articles/15322537" target="_blank" rel="noopener">Asahi về PPP</a></span></li>
+        <li>Loyalty mạnh (WAON/iAEON; 5× ở ngày 20 &amp; 30 tại首都圏). <span class="src"><a href="https://www.mybasket.co.jp/news/40843/" target="_blank" rel="noopener">Thông báo WAON</a></span></li>
+      </ul>
+    </div>
+    <div class="card" style="flex:1 1 320px">
+      <h3>Weaknesses</h3>
+      <ul>
+        <li>Diện tích hạn chế → giới hạn SKU &amp; trải nghiệm phi thực phẩm.</li>
+        <li>Rủi ro <em>shrink</em> ở tươi sống/bento (vòng đời ngắn, biến động theo giờ).</li>
+        <li>Cannibalization khi mở dày trong cùng khu vực.</li>
+        <li>Phụ thuộc khu đô thị mật độ cao (chi phí thuê/nhân sự cao).</li>
+      </ul>
+    </div>
+    <div class="card" style="flex:1 1 320px">
+      <h3>Opportunities</h3>
+      <ul>
+        <li>Mở rộng <strong>meal solutions</strong> (đông lạnh + bento + kit nhanh) với PB; mô hình <em>PB‑first</em> như Nakamachidai. <span class="src"><a href="https://www.mybasket.co.jp/news/35300/" target="_blank" rel="noopener">News: TOPVALU ~50%</a></span></li>
+        <li>Tăng chuyển đổi số (iAEON, PPP) phục vụ khách bận rộn/người cao tuổi. <span class="src"><a href="https://www.asahi.com/ajw/articles/15322537" target="_blank" rel="noopener">PPP</a></span></li>
+        <li>Mở rộng ven đô &amp; Hokkaido (đã có mạng lưới 7:00–23:00). <span class="src"><a href="https://www.aeon-hokkaido.jp/mybasket/index.html" target="_blank" rel="noopener">Hokkaido stores</a></span></li>
+      </ul>
+    </div>
+    <div class="card" style="flex:1 1 320px">
+      <h3>Threats</h3>
+      <ul>
+        <li>CVS tăng cường tươi &amp; đồ ăn sẵn; nếu chênh lệch giá thu hẹp → cần khác biệt bằng PB/giải pháp bữa ăn. <span class="src"><a href="https://visitinsidejapan.com/japanese-convenience-store/comparative-pricing-analysis-of-japanese-convenience-stores-and-global-chains/" target="_blank" rel="noopener">Bài viết so sánh giá CVS</a></span></li>
+        <li>Biến động chi phí/vĩ mô &amp; logistics → cần đa dạng nguồn &amp; gia cố PB.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="strategy">
+  <h2>4) Chiến lược phát triển 12–24 tháng</h2>
+  <h3>4.1 Assortment &amp; Merchandising</h3>
+  <ul>
+    <li><strong>“PB‑first micro‑format”</strong> cho điểm sát ga/điểm đón: đẩy TOPVALU 40–50% (BestPrice cho giá, GreenEye/Topvalu cho chất lượng), kèm bảng giá so sánh. <span class="src"><a href="https://www.mybasket.co.jp/news/35300/" target="_blank" rel="noopener">Case Nakamachidai</a> • <a href="https://buymejapan.com/en-au/collections/topvalu" target="_blank" rel="noopener">Topvalu</a></span></li>
+    <li><strong>Giải pháp bữa ăn theo giờ</strong>: AM (7–10h) bữa sáng; PM (17–20h) “Bữa tối 10 phút”; Late (20–23h) markdown thông minh cho bento/tươi sống. <span class="src"><a href="https://www.aeon-hokkaido.jp/mybasket/index.html" target="_blank" rel="noopener">Giờ mở phổ biến</a></span></li>
+  </ul>
+  <h3>4.2 Giá, Khuyến mại &amp; Loyalty</h3>
+  <ul>
+    <li><strong>EDLP nhẹ + ngày “điểm rơi”</strong>: gắn lịch <em>WAON POINT 5×</em> (20 &amp; 30 hằng tháng) và coupon iAEON theo bán kính cửa hàng. <span class="src"><a href="https://www.mybasket.co.jp/news/40843/" target="_blank" rel="noopener">WAON 5× (首都圏)</a></span></li>
+  </ul>
+  <h3>4.3 Vận hành &amp; Số hoá</h3>
+  <ul>
+    <li><strong>Chuẩn hoá PPP</strong>: SLA pick→handoff ≤ 15 phút, lộ trình pick A‑B‑C SKU, checklist barcode/thanh toán thay thế. <span class="src"><a href="https://www.asahi.com/ajw/articles/15322537" target="_blank" rel="noopener">PPP</a></span></li>
+    <li><strong>Giảm shrink theo giờ</strong>: dự báo nội ngày cho bento/tươi sống; markdown động 20:00 (−20%), 21:00 (−40%).</li>
+    <li><strong>Quản trị “dominant” thông minh</strong>: phân vai điểm bán (bento‑mạnh vs. đông‑lạnh‑mạnh) để tránh ăn thịt lẫn nhau.</li>
+  </ul>
+</section>
+
+<section id="kpi">
+  <h2>5) KPI theo dõi</h2>
+  <ul>
+    <li>Sales/m², GMROII, năng suất SKU theo ngành hàng.</li>
+    <li>Tỷ trọng PB TOPVALU (mục tiêu ≥ 40% ở điểm PB‑first; case ~50% tại <a href="https://www.mybasket.co.jp/news/35300/" target="_blank" rel="noopener">Nakamachidai</a>).</li>
+    <li>OOS giờ cao điểm ở top‑SKU (&lt;3%), AOV &amp; tần suất theo khung giờ.</li>
+    <li>PPP metrics: số đơn/ngày, lead‑time đặt→nhận, % đơn có thay thế, độ chính xác pick. <span class="src"><a href="https://www.asahi.com/ajw/articles/15322537" target="_blank" rel="noopener">PPP</a></span></li>
+  </ul>
+</section>
+
+<section id="research">
+  <h2>6) Gợi ý thiết kế nghiên cứu cho 卒業研究</h2>
+  <h3>Câu hỏi nghiên cứu</h3>
+  <ul>
+    <li>Ảnh hưởng của tỷ trọng PB (TOPVALU) tới giá rổ, AOV và biên gộp ước tính.</li>
+    <li>Tối ưu assortment theo giờ giúp giảm shrink &amp; tăng vòng quay thế nào?</li>
+    <li>PPP có thật sự “mở khoá” đơn online ở cửa hàng ít nhân sự?</li>
+  </ul>
+  <h3>Phương pháp</h3>
+  <ul>
+    <li>Khảo sát thực địa &gt;= 6 cửa hàng (có/không PPP; có/không PB‑first).</li>
+    <li>Quan sát theo khung giờ (7–9h; 12–14h; 18–21h) – đếm khách &amp; OOS top‑SKU.</li>
+    <li>So sánh “giỏ tối thiểu” giữa My Basket và 1 CVS gần nhất. <span class="src"><a href="https://visitinsidejapan.com/japanese-convenience-store/comparative-pricing-analysis-of-japanese-convenience-stores-and-global-chains/" target="_blank" rel="noopener">Tham khảo so sánh giá CVS</a></span></li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>7) Nguồn tham khảo (liên kết)</h2>
+  <ol>
+    <li>Trang chủ My Basket: <a href="https://www.mybasket.co.jp/" target="_blank" rel="noopener">https://www.mybasket.co.jp/</a></li>
+    <li>Property Outline (giờ mở tối đa, diện tích, danh mục): <a href="https://www.mybasket.co.jp/property/outline/" target="_blank" rel="noopener">https://www.mybasket.co.jp/property/outline/</a></li>
+    <li>News – Nakamachidai “TOPVALU ~50%”: <a href="https://www.mybasket.co.jp/news/35300/" target="_blank" rel="noopener">https://www.mybasket.co.jp/news/35300/</a></li>
+    <li>WAON POINT 5× (首都圏のまいばすけっと – thông báo): <a href="https://www.mybasket.co.jp/news/40843/" target="_blank" rel="noopener">https://www.mybasket.co.jp/news/40843/</a></li>
+    <li>AEON Hokkaido – Danh sách cửa hàng My Basket (nhiều điểm 7:00–23:00): <a href="https://www.aeon-hokkaido.jp/mybasket/index.html" target="_blank" rel="noopener">https://www.aeon-hokkaido.jp/mybasket/index.html</a></li>
+    <li>Asahi Shimbun – Uber Eats “Pick‑Pack‑Pay” (2024/06/27): <a href="https://www.asahi.com/ajw/articles/15322537" target="_blank" rel="noopener">https://www.asahi.com/ajw/articles/15322537</a></li>
+    <li>Topvalu overview (tiếng Anh): <a href="https://buymejapan.com/en-au/collections/topvalu" target="_blank" rel="noopener">https://buymejapan.com/en-au/collections/topvalu</a></li>
+    <li>Bài viết so sánh giá CVS (tham khảo bối cảnh): <a href="https://visitinsidejapan.com/japanese-convenience-store/comparative-pricing-analysis-of-japanese-convenience-stores-and-global-chains/" target="_blank" rel="noopener">https://visitinsidejapan.com/...</a></li>
+  </ol>
+  <p class="muted">Lưu ý: chính sách khuyến mại/giờ mở có thể thay đổi theo thời điểm và địa điểm.</p>
+</section>
+
+</main>
+</body>
+</html>
